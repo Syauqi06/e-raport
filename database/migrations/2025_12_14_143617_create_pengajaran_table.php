@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('pengajaran', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('guru_id')->constrained('guru')->cascadeOnDelete();            $table->foreignId('mata_pelajaran_id')->constrained('mata_pelajaran')->cascadeOnDelete();
+            $table->foreignId('guru_id')->constrained('guru')->cascadeOnDelete();            
+            $table->foreignId('mata_pelajaran_id')->constrained('mata_pelajaran')->cascadeOnDelete();
             $table->foreignId('kelas_id')->constrained('kelas')->cascadeOnDelete();
             $table->timestamps();
             $table->unique(['mata_pelajaran_id', 'kelas_id']);
